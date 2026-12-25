@@ -34,7 +34,7 @@
 
 ![災害別の絞り込み](docs/hazard-filter.svg)
 
-「洪水」などを指定すると、その災害種別の欄が1である**避難場所**だけになります。空欄は未記載。避難所CSVに災害種別情報はないため、対象災害で利用可能かどうかを推定しません。想定収容人数を現在の空き人数と扱わず、地図への位置は原CSVの緯度経度そのままです。
+「洪水」などを指定すると、その災害種別の欄が1である**避難場所**だけになります。市CSVの空欄は未記載、国土地理院CSVの空欄は非該当。避難所CSVに災害種別情報はないため、対象災害で利用可能かどうかを推定しません。想定収容人数を現在の空き人数と扱わず、地図への位置は原CSVの緯度経度そのままです。
 
 ## データ出典・時点
 
@@ -42,7 +42,7 @@
 
 - [新発田市オープンデータ](https://www.city.shibata.lg.jp/machidukuri/opendata/1024525.html) 「避難所」「避難場所」2024年8月1日時点、2026年12月25日取得。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) に基づき加工。原CSVは data/ に同梱。
 - [市の避難場所・避難所案内](https://www.city.shibata.lg.jp/kurashi/iza/sonae/1010455/1007159.html)、[市ハザードマップ](https://www.city.shibata.lg.jp/kurashi/iza/sonae/1008873/1008875.html)。
-- 背景：[地理院タイル（淡色地図）](https://maps.gsi.go.jp/development/ichiran.html)。Leaflet（BSD-2-Clause、vendor/LICENSE-Leaflet.txt）。地図タイルは再配布せず必要時に取得。
+- 背景：[地理院タイル（淡色地図）](https://maps.gsi.go.jp/development/ichiran.html)。Leaflet（BSD-2-Clause、vendor/LICENSE-Leaflet.txt）、Leaflet.markercluster（MIT、vendor/markercluster/LICENSE.txt）。地図タイルは再配布せず必要時に取得。
 - UI：Evangelion-inspired console design（[anime-design-skills](https://github.com/TakuroFukamizu/anime-design-skills) の実用端末の設計原則を参考）。公式ロゴ・画像・フォントは使用していません。
 
 ## ローカル起動・再現

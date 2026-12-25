@@ -26,12 +26,12 @@ Two CP932 CSVs are converted to UTF-8 JSON using Python. A key based on category
 
 ![Disaster type filter](docs/hazard-filter.svg)
 
-A disaster filter displays only evacuation sites with a value of 1 in the corresponding source field. Missing values stay unspecified. The shelter CSV does not have disaster-type fields and these are not inferred. Capacity is an estimate, not available spaces; the records do not guarantee safety or opening.
+A disaster filter displays only evacuation sites with a value of 1 in the corresponding source field. Municipal blank hazard fields stay unspecified; GSI blanks indicate not designated for that hazard. The shelter CSV does not have disaster-type fields and these are not inferred. Capacity is an estimate, not available spaces; the records do not guarantee safety or opening.
 
 ## Sources and license
 The Niigata Prefecture [GSI evacuation site/shelter dataset](https://hinanmap.gsi.go.jp/hinanjocp/hinanbasho/koukaidate.html) (database update 2026-12-22, retrieved 2026-12-25) is processed under the [GSI terms](https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html). Original CSVs are archived in data/gsi/source.zip. Database update dates differ from designation dates. Some facilities may be unpublished or records outdated. Confirm up-to-date details with the municipality and the [Niigata disaster portal](https://www.bousai.pref.niigata.jp/). Welfare shelter classification uses the [common ID specification](https://hinanmap.gsi.go.jp/hinanjocp/hinanbasho/pdf/kyotsu_ID.pdf).
 
-[Shibata City open data](https://www.city.shibata.lg.jp/machidukuri/opendata/1024525.html), shelter and evacuation area CSVs as of 2024-08-01, retrieved 2026-12-25, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original CSVs and transformed JSON are included. [GSI pale map tiles](https://maps.gsi.go.jp/development/ichiran.html), loaded on demand; Leaflet BSD-2-Clause in vendor/LICENSE-Leaflet.txt. Evangelion-inspired interface informed by [anime-design-skills](https://github.com/TakuroFukamizu/anime-design-skills), without official logos, images, or fonts.
+[Shibata City open data](https://www.city.shibata.lg.jp/machidukuri/opendata/1024525.html), shelter and evacuation area CSVs as of 2024-08-01, retrieved 2026-12-25, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original CSVs and transformed JSON are included. [GSI pale map tiles](https://maps.gsi.go.jp/development/ichiran.html), loaded on demand; Leaflet BSD-2-Clause in vendor/LICENSE-Leaflet.txt and Leaflet.markercluster MIT in vendor/markercluster/LICENSE.txt. Evangelion-inspired interface informed by [anime-design-skills](https://github.com/TakuroFukamizu/anime-design-skills), without official logos, images, or fonts.
 
 ## Run locally
 ```sh
