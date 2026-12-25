@@ -1,1 +1,29 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Responsive UI checks</title><style>body{font:16px system-ui;margin:12px;background:#111;color:#fff}main{display:flex;flex-wrap:wrap;gap:16px}iframe{display:block;border:1px solid #999;height:850px;max-width:100%}pre{white-space:pre-wrap;color:#9ee9bb}</style><h1>Responsive test / 幅別の動作確認</h1><p>This test uses the same deployed app in fixed-width frames.</p><main><section><h2>390 px</h2><iframe title="390 px" width="390" src="../index.html"></iframe><pre id="r390">Waiting…</pre></section><section><h2>320 px</h2><iframe title="320 px" width="320" src="../index.html"></iframe><pre id="r320">Waiting…</pre></section></main><script>for(const frame of document.querySelectorAll('iframe')){frame.addEventListener('load',async()=>{const d=frame.contentDocument,out=document.getElementById('r'+frame.width);const get=id=>d.getElementById(id);const checks=[];for(let i=0;i<80&&get('count')?.textContent!=='110';i++)await new Promise(r=>setTimeout(r,125));const check=(name,ok)=>checks.push((ok?'PASS ':'FAIL ')+name);check('initial 110 records',get('count')?.textContent==='110');check('no horizontal page overflow',d.documentElement.scrollWidth<=frame.contentWindow.innerWidth);check('single-column map/list',frame.contentWindow.getComputedStyle(d.querySelector('.workspace')).gridTemplateColumns.split(' ').length===1);get('query').value='外ヶ輪小学校';get('query').dispatchEvent(new frame.contentWindow.Event('input',{bubbles:true}));check('name search 2 records',get('count').textContent==='2');d.querySelector('.entry')?.click();check('detail with flood warning',get('detail').textContent.includes('水害時使用できない場合がある'));get('reset').click();get('hazard').value='flood';get('hazard').dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}));check('flood filter 43 records',get('count').textContent==='43');get('reset').click();out.textContent=checks.join('\n');});}</script></html>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Responsive UI checks</title><style>body{font:16px system-ui;margin:12px;background:#111;color:#fff}main{display:flex;flex-wrap:wrap;gap:16px}iframe{display:block;border:1px solid #999;height:850px;max-width:100%}pre{white-space:pre-wrap;color:#9ee9bb}</style><h1>Responsive test / 幅別の動作確認</h1><p>This test uses the same deployed app in fixed-width frames and a synthetic location.</p><main><section><h2>390 px</h2><iframe title="390 px" width="390" src="../index.html"></iframe><pre id="r390">Waiting…</pre></section><section><h2>320 px</h2><iframe title="320 px" width="320" src="../index.html"></iframe><pre id="r320">Waiting…</pre></section></main>
+<script>
+for(const frame of document.querySelectorAll('iframe'))frame.addEventListener('load',async()=>{
+ const d=frame.contentDocument,w=frame.contentWindow,out=document.getElementById('r'+frame.width),get=id=>d.getElementById(id);
+ const checks=[];const check=(n,ok)=>{checks.push((ok?'PASS ':'FAIL ')+n);out.textContent=checks.join('\n')};
+ const wait=async(fn)=>{for(let i=0;i<120;i++){if(fn())return true;await new Promise(r=>setTimeout(r,100))}return false};
+ const change=(id,v)=>{get(id).value=v;get(id).dispatchEvent(new w.Event('change',{bubbles:true}))};
+ try {
+ check('default Shibata 110 records',await wait(()=>get('count')?.textContent==='110'&&get('municipality')?.options.length===31));
+ check('no horizontal page overflow',d.documentElement.scrollWidth<=w.innerWidth);
+ check('single-column map/list',w.getComputedStyle(d.querySelector('.workspace')).gridTemplateColumns.split(' ').length===1);
+ get('query').value='外ヶ輪小学校';get('query').dispatchEvent(new w.Event('input',{bubbles:true}));check('name search 2 records',get('count').textContent==='2');
+ d.querySelector('.entry')?.click();check('detail with flood warning',get('detail').textContent.includes('水害時使用できない場合がある'));get('reset').click();
+ change('hazard','flood');check('local flood filter 43 records',get('count').textContent==='43');get('reset').click();
+ change('municipality','15100');check('Niigata city 898 records',await wait(()=>get('count').textContent==='898'));
+ check('Niigata city no overflow',d.documentElement.scrollWidth<=w.innerWidth);
+ change('municipality','15385');check('Aga 3 shelters / 0 areas',await wait(()=>get('count').textContent==='3'&&get('area-count').textContent==='0'));
+ check('Aga publication caveat',get('area-status').textContent.includes('未公開'));
+ change('municipality','all');check('all 5044 records',await wait(()=>get('count').textContent==='5044'));
+ check('all cluster and list paging',d.querySelectorAll('.cluster').length>0&&d.querySelectorAll('.entry').length===120&&!get('more').hidden);
+ change('municipality','15206');check('back to Shibata 110',await wait(()=>get('count').textContent==='110'));
+ change('source','gsi');check('GSI Shibata 121',await wait(()=>get('count').textContent==='121'));
+ change('source','city');check('return original Shibata 110',await wait(()=>get('count').textContent==='110'));
+ // Synthetic device position used only within this developer test frame.
+ Object.defineProperty(w.navigator.geolocation,'getCurrentPosition',{configurable:true,value:success=>success({coords:{latitude:37.95,longitude:139.33,accuracy:25}})});
+ get('locate').click();check('mock position sorts by distance',await wait(()=>get('sort').value==='distance'&&get('location-status').textContent.includes('現在地取得済み')));
+ }catch(e){check('test error '+String(e),false)}
+});
+</script></html>

@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    browser=p.chromium.launch(args=['--no-sandbox'])
     for width,height in [(1360,1000),(390,844),(320,900)]:
         context=browser.new_context(viewport={'width':width,'height':height},geolocation={'latitude':37.95,'longitude':139.33,'accuracy':25},permissions=['geolocation'],locale='ja-JP')
         page=context.new_page()
